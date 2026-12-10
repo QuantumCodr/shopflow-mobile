@@ -1,10 +1,25 @@
 # ShopFlow
 
-**ShopFlow** is a Flutter application for managing the everyday activities of a small retail shop. It brings the product catalogue, inventory, checkout, sales records and business reports into one workspace.
+**ShopFlow** is a Flutter application designed to manage the everyday activities of a small retail shop. It brings product catalogue management, inventory tracking, checkout, sales records and business reports into one workspace.
 
-> **Project stage:** Active development. ShopFlow is not yet production-ready. Its core application structure and V1 database definition are in place, but database installation, authentication, business workflows and security still require end-to-end verification.
+> **Project Stage:** Active Development. ShopFlow is not yet production-ready. Its core application structure and V1 database definition are in place, but database installation, authentication, business workflows and security still require end-to-end verification.
+
+## Table of Contents
+
+1. [What ShopFlow Includes](#what-shopflow-includes)
+2. [Technology Stack](#technology-stack)
+3. [Getting Started](#getting-started)
+4. [Browser Development](#browser-development)
+5. [Database](#database)
+6. [Documentation](#documentation)
+7. [Team Contributions](#team-contributions)
+8. [Security Basics](#security-basics)
+9. [Current Limitations](#current-limitations)
+10. [License](#license)
 
 ## What ShopFlow Includes
+
+ShopFlow provides the following features:
 
 - Account registration, sign-in and password-management screens.
 - First-time shop setup and shop settings.
@@ -12,19 +27,19 @@
 - Inventory balances, stock receiving and stock adjustments.
 - Point of Sale (POS) cart and checkout.
 - Sales history and business reports.
-- A home dashboard with daily sales, transaction count, low-stock items and recent sales.
+- A home dashboard displaying daily sales, transaction count, low-stock items and recent sales.
 
 The application contains screens, services and repositories for these areas. Complete operation depends on correctly configured Supabase authentication, database schema, security policies and functions.
 
-## Technology
+## Technology Stack
 
 | Area | Technology |
 |---|---|
 | Application | Flutter / Dart |
 | Authentication | Supabase Auth |
-| Main database | Supabase PostgreSQL |
+| Main Database | Supabase PostgreSQL |
 | Configuration | `flutter_dotenv` and a local `.env` file |
-| Shared feature refresh | `ShopFlowEvents` |
+| Shared Feature Refresh | `ShopFlowEvents` |
 
 PostgreSQL is the authoritative data store. The current source does not contain a completed SQLite cache or offline transaction-sync implementation. ShopFlow cannot safely complete sales or inventory transactions while disconnected.
 
@@ -32,53 +47,78 @@ PostgreSQL is the authoritative data store. The current source does not contain 
 
 ### Requirements
 
+Before setting up ShopFlow, ensure that you have the following:
+
 - Flutter SDK and Dart SDK compatible with the constraints in `pubspec.yaml`.
 - Android Studio or another Android SDK installation for Android development.
 - A Supabase project.
-- Git.
+- Git installed on your computer.
 
 ### Local Setup
 
-1. Clone the repository:
+**Step 1: Clone the repository**
 
-   ```powershell
-   git clone https://github.com/QuantumCodr/shopflow-mobile.git
-   cd shopflow-mobile
-   ```
+Open your terminal and run:
 
-2. Install the project dependencies:
+```powershell
+git clone https://github.com/QuantumCodr/shopflow-mobile.git
+cd shopflow-mobile
+```
 
-   ```powershell
-   flutter pub get
-   ```
+**Step 2: Install project dependencies**
 
-3. Create the local environment file:
+```powershell
+flutter pub get
+```
 
-   ```powershell
-   Copy-Item .env.example .env
-   ```
+**Step 3: Create the environment file**
 
-4. Open `.env` and provide your Supabase project URL and publishable key:
+```powershell
+Copy-Item .env.example .env
+```
 
-   ```dotenv
-   SUPABASE_URL=https://YOUR_PROJECT_ID.supabase.co
-   SUPABASE_PUBLISHABLE_KEY=YOUR_SUPABASE_PUBLISHABLE_KEY
-   ```
+**Step 4: Configure Supabase credentials**
 
-5. Configure the Supabase database using [Database and Security](docs/DATABASE_AND_SECURITY.md).
+Open the `.env` file and provide your Supabase project URL and publishable key:
 
-   The canonical `SHOPFLOW_DATABASE.sql` file is intended for a new or empty Supabase project only. Do not run it over an existing database containing data.
+```dotenv
+SUPABASE_URL=https://YOUR_PROJECT_ID.supabase.co
+SUPABASE_PUBLISHABLE_KEY=YOUR_SUPABASE_PUBLISHABLE_KEY
+```
 
-6. Check and run the application:
+**Step 5: Configure the database**
 
-   ```powershell
-   dart format lib
-   flutter analyze
-   flutter test
-   flutter run
-   ```
+Follow the instructions in [Database and Security](docs/DATABASE_AND_SECURITY.md).
 
-### Browser Development
+The canonical `SHOPFLOW_DATABASE.sql` file is intended for a new or empty Supabase project only. Do not run it over an existing database containing data.
+
+**Step 6: Check and run the application**
+
+Format the code:
+
+```powershell
+dart format lib
+```
+
+Analyze the project:
+
+```powershell
+flutter analyze
+```
+
+Run the automated tests:
+
+```powershell
+flutter test
+```
+
+Launch the application:
+
+```powershell
+flutter run
+```
+
+## Browser Development
 
 For browser testing with a stable local origin, run:
 
@@ -86,73 +126,82 @@ For browser testing with a stable local origin, run:
 flutter run -d web-server --web-hostname localhost --web-port 7357
 ```
 
-Then open:
+Then open the following address in your browser:
 
-`http://localhost:7357`
+```text
+http://localhost:7357
+```
 
-Keep the hostname, port and browser profile unchanged during a PKCE authentication flow. See the [Developer Setup Guide](docs/DEVELOPER_GUIDE.md) for authentication redirect configuration.
+Keep the hostname, port and browser profile unchanged during a PKCE authentication flow.
+
+See the [Developer Setup Guide](docs/DEVELOPER_GUIDE.md) for authentication redirect configuration.
 
 ## Database
 
 `SHOPFLOW_DATABASE.sql` is the single canonical V1 fresh-install database definition.
 
-It includes the application schema, indexes, Row Level Security policies, authentication and inventory triggers, and the three business functions used by the current Flutter repositories:
+It includes:
 
-- `receive_stock` — receives stock and records the movement.
-- `adjust_stock` — adjusts inventory and records the movement.
-- `complete_sale` — validates and records a sale, updates inventory and records sale movements.
+- Application database schema.
+- Database indexes.
+- Row Level Security (RLS) policies.
+- Authentication and inventory triggers.
+- Business functions used by the current Flutter repositories.
+
+### Database Functions
+
+The database includes three main business functions:
+
+| Function | Description |
+|---|---|
+| `receive_stock` | Receives stock and records the inventory movement. |
+| `adjust_stock` | Adjusts inventory quantities and records the movement. |
+| `complete_sale` | Validates and records a sale, updates inventory and records sale movements. |
 
 The SQL definition has been inspected, but a successful fresh installation and end-to-end test against a separate Supabase project are still required.
 
-SHOPFLOW_DATABASE.sql is the single canonical V1 fresh-install database file. Existing databases should be updated through reviewed incremental migrations.
+**Important:** Existing databases should be updated through reviewed incremental migrations. Do not run the fresh-install SQL file against an existing database containing important data.
 
 ## Documentation
 
-Start with the document that matches your role:
+ShopFlow provides documentation for users, developers and contributors.
 
-- [Shop User Guide](docs/USER_GUIDE.md) — everyday shop workflows.
-- [Developer Setup Guide](docs/DEVELOPER_GUIDE.md) — local setup, configuration and commands.
-- [Architecture Overview](docs/ARCHITECTURE.md) — application structure and data flow.
-- [Database and Security](docs/DATABASE_AND_SECURITY.md) — tables, money representation, RLS and database functions.
-- [Contributing Guide](docs/CONTRIBUTING.md) — code and documentation practices.
-- [Project Status](docs/PROJECT_STATUS.md) — implemented features, known limitations and remaining work.
+| Document | Description |
+|---|---|
+| [Shop User Guide](docs/USER_GUIDE.md) | Explains everyday shop workflows and application usage. |
+| [Developer Setup Guide](docs/DEVELOPER_GUIDE.md) | Covers local setup, configuration and development commands. |
+| [Architecture Overview](docs/ARCHITECTURE.md) | Explains the application structure and data flow. |
+| [Database and Security](docs/DATABASE_AND_SECURITY.md) | Covers database tables, money representation, RLS and database functions. |
+| [Contributing Guide](docs/CONTRIBUTING.md) | Explains code and documentation contribution practices. |
+| [Project Status](docs/PROJECT_STATUS.md) | Describes implemented features, known limitations and remaining work. |
 
-The documentation index is available at [docs/README.md](docs/README.md).
+The complete documentation index is available in [docs/README.md](docs/README.md).
+
+## Team Contributions
+
+ShopFlow was developed through collaborative teamwork. Each team member contributed to different areas of the project, including planning, interface development, authentication, database implementation, system integration and testing.
+
+| Team Member | Student ID Number | Area of Responsibility | Contribution |
+|---|---|---|---|
+| Member 1: [Full Name] | [Student ID] | Project Coordination and Documentation | Requirements gathering, project planning, coordination and technical documentation. |
+| Member 2: [Full Name] | [Student ID] | UI/UX Design and Frontend Development | Interface design, screen layouts, navigation and Flutter frontend development. |
+| Sharon Mary Ramatha Koroma | 905006201 | Authentication and User Management | Registration, sign-in, password management and Supabase authentication. |
+| Member 4: [Full Name] | [Student ID] | Database and Backend Development | PostgreSQL database structure, database functions, inventory management and security policies. |
+| Member 5: [Full Name] | [Student ID] | System Integration and Testing | Feature integration, debugging, functionality checks and application testing. |
+
+### Collaborative Development
+
+Although each member had specific responsibilities, ShopFlow was developed through collaboration and shared decision-making. Team members worked together to exchange ideas, solve technical challenges, integrate application components and improve the overall functionality of the system.
+
+The combined contributions helped establish ShopFlow as a retail management application that brings essential shop operations into one platform.
 
 ## Security Basics
 
-- Never commit `.env`, passwords, access tokens, customer data or other secrets.
+Security is an important consideration in ShopFlow because the application handles shop information, inventory records and sales transactions.
+
+The following security practices should be observed:
+
+- Never commit `.env` files, passwords, access tokens, customer data or other confidential information to the repository.
 - The Flutter client must use the Supabase publishable key, never a service-role key.
-- Enforce authorization through PostgreSQL Row Level Security policies and carefully reviewed database functions.
-- Do not rely on hiding a button in the interface as a security measure.
-- Do not run fresh-install SQL against an existing production database. Use reviewed, incremental migrations for schema changes.
-
-## Current Limitations
-
-- A complete SQLite cache and offline transaction synchronization are not implemented.
-- Fractional inventory quantities are supported, but POS currently accepts whole-number quantities only.
-- Database installation and business workflows still require end-to-end verification.
-- Password recovery is working in the current development environment. Re-test the web and Android flows whenever authentication code or Supabase redirect configuration changes.
-- Automated test coverage remains incomplete.
-- V1 supports one shop per account owner; employee roles and multi-shop access are not implemented.
-
-See [Project Status](docs/PROJECT_STATUS.md) for the current implementation and verification checklist.
-
-## License
-
-ShopFlow is licensed under the **Apache License, Version 2.0**.
-
-You may use, modify and distribute the project under the terms and conditions of this licence. See the [`LICENSE`](LICENSE) file for the complete licence text.
-
-SPDX-License-Identifier: Apache-2.0
-
-
-
-
-Team Contributions
-Team Member	Student ID Number	Area of Responsibility	Contribution
-Member 1	[Student ID]	Project Coordination and Documentation	Requirements gathering, project planning and documentation.
-Member 2	[Student ID]	UI/UX Design and Frontend Development	Interface design, screen layouts, navigation and Flutter development.
-Sharon Mary Ramatha Koroma	[905006201]	Authentication and User Management	Registration, sign-in, password management and Supabase authentication.
-Member 4	[Student ID]	Database and Backend Development	PostgreSQL database, database functions, inventory and security policies.
-Member 5	[Student ID]	System Integration and Testing	Feature integration, debugging, functionality checks and testing.
+- Enforce authorization through PostgreSQL Row Level Security (RLS) policies and carefully reviewed database functions.
+- Do not rely on hiding a
