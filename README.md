@@ -147,6 +147,8 @@ You may use, modify and distribute the project under the terms and conditions of
 SPDX-License-Identifier: Apache-2.0
 
 
+
+
 Team Contributions
 Team Member	Student ID Number	Area of Responsibility	Contribution
 Member 1	[Student ID]	Project Coordination and Documentation	Requirements gathering, project planning and documentation.
