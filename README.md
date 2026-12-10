@@ -183,9 +183,9 @@ ShopFlow was developed through collaborative teamwork. Each team member contribu
 
 | Team Member | Student ID Number | Area of Responsibility | Contribution |
 |---|---|---|---|
-| Member 1: [Full Name] | [Student ID] | Project Coordination and Documentation | Requirements gathering, project planning, coordination and technical documentation. |
+| Member 1:  [Marian Nyandebo] | 905005859 | | Project Coordination and Documentation | Requirements gathering, project planning, coordination and technical documentation. |
 | Member 2: [Marian Kargbo ] | [905005052 ] | UI/UX Design and Frontend Development | Interface design, screen layouts, navigation and Flutter frontend development. |
-| Sharon Mary Ramatha Koroma | 905006201 | Authentication and User Management | Registration, sign-in, password management and Supabase authentication. |
+| Member 3: [ Sharon Mary Ramatha Koroma | 905006201 | Authentication and User Management | Registration, sign-in, password management and Supabase authentication. |
 | Member 4: [Full Name] | [Student ID] | Database and Backend Development | PostgreSQL database structure, database functions, inventory management and security policies. |
 | Member 5: [Full Name] | [Student ID] | System Integration and Testing | Feature integration, debugging, functionality checks and application testing. |
 
