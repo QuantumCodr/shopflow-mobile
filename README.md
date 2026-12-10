@@ -145,3 +145,12 @@ ShopFlow is licensed under the **Apache License, Version 2.0**.
 You may use, modify and distribute the project under the terms and conditions of this licence. See the [`LICENSE`](LICENSE) file for the complete licence text.
 
 SPDX-License-Identifier: Apache-2.0
+
+
+Team Contributions
+Team Member	Student ID Number	Area of Responsibility	Contribution
+Member 1	[Student ID]	Project Coordination and Documentation	Requirements gathering, project planning and documentation.
+Member 2	[Student ID]	UI/UX Design and Frontend Development	Interface design, screen layouts, navigation and Flutter development.
+Sharon Mary Ramatha Koroma	[905006201]	Authentication and User Management	Registration, sign-in, password management and Supabase authentication.
+Member 4	[Student ID]	Database and Backend Development	PostgreSQL database, database functions, inventory and security policies.
+Member 5	[Student ID]	System Integration and Testing	Feature integration, debugging, functionality checks and testing.
